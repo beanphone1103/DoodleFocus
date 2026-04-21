@@ -1,24 +1,27 @@
-//
-//  ContentView.swift
-//  DoodleFocus
-//
-//  Created by 陳秉豐 on 2026/4/15.
-//
-
 import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
-    }
-}
+        TabView {
+            TaskListView()
+                .tabItem {
+                    Label("待辦", systemImage: "checklist")
+                }
 
-#Preview {
-    ContentView()
+            FocusTimerView()
+                .tabItem {
+                    Label("專注", systemImage: "timer")
+                }
+
+            DailyMissionView()
+                .tabItem {
+                    Label("每日", systemImage: "star.circle")
+                }
+
+            PetView()
+                .tabItem {
+                    Label("夥伴", systemImage: "pawprint")
+                }
+        }
+    }
 }
