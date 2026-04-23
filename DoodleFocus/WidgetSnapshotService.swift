@@ -35,7 +35,7 @@ final class WidgetSnapshotService {
         let snapshot = WidgetSnapshot(pet: pet, todos: todos)
         WidgetDataStore.save(snapshot)
         WidgetCenter.shared.reloadAllTimelines()
-        Self.logger.debug("Widget snapshot refreshed (\(todos.count) todos, mood \(pet.moodValue))")
+        Self.logger.debug("Widget snapshot refreshed (\(todos.count) todos, mood \(pet.moodValue), streak \(pet.streakDays))")
     }
 
     // MARK: - Observation
@@ -94,10 +94,37 @@ final class WidgetSnapshotService {
     private func fetchPetSnapshot() -> WidgetPetSnapshot {
         let descriptor = FetchDescriptor<PetStatus>()
         let pet = (try? modelContext.fetch(descriptor).first) ?? PetStatus()
+
+        let now = Date()
+        let daysMissed = pet.daysSinceLastFocus(now: now)
+        let focusedToday = pet.hasFocusedToday(now: now)
+        let timeContext = PetTimeContext.now(now)
+        let moodBucket = PetMoodBucket.from(moodValue: pet.mood)
+
+        let situation: PetSituation = {
+            if daysMissed >= 1 { return .widgetMissed(days: daysMissed) }
+            if focusedToday { return .widgetFocusedToday }
+            if pet.streakDays >= 1 { return .widgetStreakAlive }
+            return .widgetIdle
+        }()
+
+        let line = PetPersonality.line(
+            mood: moodBucket,
+            situation: situation,
+            timeContext: timeContext,
+            streakDays: pet.streakDays
+        )
+
         return WidgetPetSnapshot(
             moodValue: pet.mood,
             moodLabel: pet.moodState.description,
-            systemImageName: pet.moodState.systemImage
+            systemImageName: pet.moodState.systemImage,
+            streakDays: pet.streakDays,
+            daysSinceLastFocus: daysMissed,
+            hasFocusedToday: focusedToday,
+            timeContext: timeContext.rawValue,
+            petLineTitle: line.title,
+            petLineBody: line.body
         )
     }
 }

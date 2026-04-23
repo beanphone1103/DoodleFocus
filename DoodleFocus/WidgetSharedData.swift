@@ -34,10 +34,60 @@ public struct WidgetPetSnapshot: Codable, Hashable, Sendable {
     public let moodLabel: String        // 「開心」「普通」「低落」「失望」
     public let systemImageName: String  // SF Symbol
 
-    public init(moodValue: Int, moodLabel: String, systemImageName: String) {
+    // === 以下為 v2 新增欄位，全部給預設值以保持舊 snapshot 相容 ===
+
+    /// 連續專注天數
+    public let streakDays: Int
+    /// 連續多少天沒有專注（0 表示今天或昨天以內有）
+    public let daysSinceLastFocus: Int
+    /// 今天是否已經完成一次專注
+    public let hasFocusedToday: Bool
+    /// 時段代碼（earlyMorning / day / evening / lateNight）
+    public let timeContext: String
+    /// Widget 顯示用撒嬌文案（標題 + 內文）
+    public let petLineTitle: String
+    public let petLineBody: String
+
+    public init(
+        moodValue: Int,
+        moodLabel: String,
+        systemImageName: String,
+        streakDays: Int = 0,
+        daysSinceLastFocus: Int = 0,
+        hasFocusedToday: Bool = false,
+        timeContext: String = "day",
+        petLineTitle: String = "",
+        petLineBody: String = ""
+    ) {
         self.moodValue = moodValue
         self.moodLabel = moodLabel
         self.systemImageName = systemImageName
+        self.streakDays = streakDays
+        self.daysSinceLastFocus = daysSinceLastFocus
+        self.hasFocusedToday = hasFocusedToday
+        self.timeContext = timeContext
+        self.petLineTitle = petLineTitle
+        self.petLineBody = petLineBody
+    }
+
+    // 手寫 Codable：為舊資料提供 default 以避免 decode 失敗
+    enum CodingKeys: String, CodingKey {
+        case moodValue, moodLabel, systemImageName
+        case streakDays, daysSinceLastFocus, hasFocusedToday
+        case timeContext, petLineTitle, petLineBody
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.moodValue = try c.decode(Int.self, forKey: .moodValue)
+        self.moodLabel = try c.decode(String.self, forKey: .moodLabel)
+        self.systemImageName = try c.decode(String.self, forKey: .systemImageName)
+        self.streakDays = try c.decodeIfPresent(Int.self, forKey: .streakDays) ?? 0
+        self.daysSinceLastFocus = try c.decodeIfPresent(Int.self, forKey: .daysSinceLastFocus) ?? 0
+        self.hasFocusedToday = try c.decodeIfPresent(Bool.self, forKey: .hasFocusedToday) ?? false
+        self.timeContext = try c.decodeIfPresent(String.self, forKey: .timeContext) ?? "day"
+        self.petLineTitle = try c.decodeIfPresent(String.self, forKey: .petLineTitle) ?? ""
+        self.petLineBody = try c.decodeIfPresent(String.self, forKey: .petLineBody) ?? ""
     }
 }
 
@@ -54,7 +104,17 @@ public struct WidgetSnapshot: Codable, Hashable, Sendable {
 
     /// Widget Preview / 首次啟動尚無資料時使用
     public static let placeholder = WidgetSnapshot(
-        pet: WidgetPetSnapshot(moodValue: 80, moodLabel: "開心", systemImageName: "pawprint.fill"),
+        pet: WidgetPetSnapshot(
+            moodValue: 80,
+            moodLabel: "開心",
+            systemImageName: "pawprint.fill",
+            streakDays: 3,
+            daysSinceLastFocus: 0,
+            hasFocusedToday: false,
+            timeContext: "day",
+            petLineTitle: "想你了",
+            petLineBody: "陪我一下下嘛～ 🥰"
+        ),
         todos: [
             WidgetTodoItem(id: UUID(), title: "完成一次 25 分鐘專注", dueDate: nil, priority: 2, isCompleted: false),
             WidgetTodoItem(id: UUID(), title: "照顧夥伴", dueDate: nil, priority: 1, isCompleted: false),

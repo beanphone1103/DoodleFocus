@@ -2,7 +2,7 @@
 //  FocusLiveActivityExtension.swift
 //  FocusLiveActivityExtension
 //
-//  主畫面 Widget：顯示夥伴心情 + 待辦清單（小、中尺寸）
+//  主畫面 Widget：以夥伴情緒、連勝天數與撒嬌文案為視覺主軸（Duolingo 風格）
 //
 
 import WidgetKit
@@ -33,8 +33,8 @@ struct FocusWidgetProvider: TimelineProvider {
         let entry = FocusWidgetEntry(date: Date(), snapshot: snapshot)
 
         // 主 App 會在 SwiftData 改變時主動 reloadAllTimelines；
-        // 此處再排程一小時後重抓做為兜底（防止 widget 長期不刷新）。
-        let nextReload = Date().addingTimeInterval(60 * 60)
+        // 此處再排程 30 分鐘後重抓做為兜底（情境語句會隨時段更新）。
+        let nextReload = Date().addingTimeInterval(30 * 60)
         completion(Timeline(entries: [entry], policy: .after(nextReload)))
     }
 }
@@ -48,7 +48,10 @@ struct FocusLiveActivityExtension: Widget {
         StaticConfiguration(kind: kind, provider: FocusWidgetProvider()) { entry in
             if #available(iOS 17.0, *) {
                 FocusWidgetView(entry: entry)
-                    .containerBackground(.fill.tertiary, for: .widget)
+                    .containerBackground(
+                        WidgetColor.softBackground(entry.snapshot.pet.moodValue),
+                        for: .widget
+                    )
             } else {
                 FocusWidgetView(entry: entry)
                     .padding()
@@ -56,7 +59,7 @@ struct FocusLiveActivityExtension: Widget {
             }
         }
         .configurationDisplayName("DoodleFocus 夥伴")
-        .description("顯示夥伴心情與最近待辦。")
+        .description("顯示夥伴心情、連勝天數與待辦。")
         .supportedFamilies([.systemSmall, .systemMedium])
     }
 }
@@ -77,91 +80,89 @@ private struct FocusWidgetView: View {
     }
 }
 
-// MARK: - Small Layout
+// MARK: - Small Layout（寵物主視覺）
 
 private struct SmallLayoutView: View {
     let snapshot: WidgetSnapshot
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 8) {
-                PetAvatarBadge(pet: snapshot.pet, size: 28)
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(snapshot.pet.moodLabel)
-                        .font(.caption.bold())
-                        .foregroundStyle(WidgetColor.mood(snapshot.pet.moodValue))
-                    Text("\(snapshot.pet.moodValue) / 100")
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-                }
+            HStack(alignment: .center, spacing: 10) {
+                PetAvatarBadge(pet: snapshot.pet, size: 44)
                 Spacer(minLength: 0)
+                StreakBadge(streakDays: snapshot.pet.streakDays, compact: true)
             }
 
-            Divider().opacity(0.4)
+            Text(petSpeakLine(snapshot.pet))
+                .font(.caption.bold())
+                .lineLimit(3)
+                .minimumScaleFactor(0.8)
+                .foregroundStyle(.primary)
 
-            if snapshot.todos.isEmpty {
-                EmptyStateView(compact: true)
-                Spacer(minLength: 0)
-            } else {
-                let visible = snapshot.todos.prefix(2)
-                ForEach(Array(visible)) { todo in
-                    TodoRowView(todo: todo, compact: true)
-                }
-                if snapshot.todos.count > visible.count {
-                    Text("+ \(snapshot.todos.count - visible.count) 個待辦")
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-                }
-                Spacer(minLength: 0)
-            }
+            Spacer(minLength: 0)
+
+            // 一小行 subtitle：狀態標籤
+            Text(statusSubtitle(snapshot.pet))
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
         }
     }
 }
 
-// MARK: - Medium Layout
+// MARK: - Medium Layout（寵物 + 下一個待辦 + 進度）
 
 private struct MediumLayoutView: View {
     let snapshot: WidgetSnapshot
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            // 左側：寵物資訊
+            // 左側：寵物 + 撒嬌 + streak
             VStack(alignment: .leading, spacing: 8) {
                 HStack(spacing: 10) {
-                    PetAvatarBadge(pet: snapshot.pet, size: 44)
+                    PetAvatarBadge(pet: snapshot.pet, size: 48)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(snapshot.pet.moodLabel)
                             .font(.subheadline.bold())
                             .foregroundStyle(WidgetColor.mood(snapshot.pet.moodValue))
-                        Text("夥伴心情")
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
+                        StreakBadge(streakDays: snapshot.pet.streakDays, compact: false)
                     }
                 }
 
-                MoodMeter(value: snapshot.pet.moodValue)
+                Text(petSpeakLine(snapshot.pet))
+                    .font(.caption.bold())
+                    .lineLimit(3)
+                    .minimumScaleFactor(0.85)
+                    .foregroundStyle(.primary)
 
-                Text("\(snapshot.pet.moodValue) / 100")
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
+                MoodMeter(value: snapshot.pet.moodValue)
 
                 Spacer(minLength: 0)
             }
-            .frame(width: 120, alignment: .leading)
+            .frame(width: 130, alignment: .leading)
 
             Divider()
 
-            // 右側：待辦清單
+            // 右側：下一個待辦清單
             VStack(alignment: .leading, spacing: 6) {
-                Text("待辦")
-                    .font(.caption2.bold())
-                    .foregroundStyle(.secondary)
+                HStack {
+                    Text("待辦")
+                        .font(.caption2.bold())
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                    if snapshot.pet.hasFocusedToday {
+                        Label("今日已專注", systemImage: "checkmark.seal.fill")
+                            .font(.caption2)
+                            .labelStyle(.titleAndIcon)
+                            .foregroundStyle(.green)
+                    }
+                }
 
                 if snapshot.todos.isEmpty {
                     EmptyStateView(compact: false)
                     Spacer(minLength: 0)
                 } else {
-                    let visible = snapshot.todos.prefix(4)
+                    let visible = snapshot.todos.prefix(3)
                     ForEach(Array(visible)) { todo in
                         TodoRowView(todo: todo, compact: false)
                     }
@@ -188,10 +189,49 @@ private struct PetAvatarBadge: View {
             Circle()
                 .fill(WidgetColor.mood(pet.moodValue).opacity(0.25))
             Image(systemName: pet.systemImageName)
-                .font(.system(size: size * 0.5, weight: .semibold))
+                .font(.system(size: size * 0.55, weight: .semibold))
                 .foregroundStyle(WidgetColor.mood(pet.moodValue))
         }
         .frame(width: size, height: size)
+    }
+}
+
+private struct StreakBadge: View {
+    let streakDays: Int
+    let compact: Bool
+
+    private var baseFont: Font { compact ? .caption2 : .caption }
+
+    var body: some View {
+        if streakDays <= 0 {
+            // 無連勝時顯示鼓勵
+            HStack(spacing: 2) {
+                Image(systemName: "sparkles")
+                    .font(.caption2)
+                Text("今天開始")
+                    .font(.caption2.bold())
+            }
+            .foregroundStyle(.secondary)
+        } else {
+            HStack(spacing: 2) {
+                Text("🔥")
+                    .font(baseFont)
+                Text("\(streakDays)")
+                    .font(baseFont.bold())
+                    .foregroundStyle(.orange)
+                if !compact {
+                    Text("天")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .padding(.horizontal, 6)
+            .padding(.vertical, 2)
+            .background(
+                Capsule()
+                    .fill(Color.orange.opacity(0.15))
+            )
+        }
     }
 }
 
@@ -256,7 +296,29 @@ private struct EmptyStateView: View {
     }
 }
 
-// MARK: - 顏色 Helpers
+// MARK: - 語句 & 顏色 Helpers
+
+/// Widget 顯示撒嬌文案：優先用 snapshot 內已產好的文案，沒有再即時 fallback
+private func petSpeakLine(_ pet: WidgetPetSnapshot) -> String {
+    if !pet.petLineBody.isEmpty { return pet.petLineBody }
+    if !pet.petLineTitle.isEmpty { return pet.petLineTitle }
+    let mood = PetMoodBucket.from(moodValue: pet.moodValue)
+    let tc = PetTimeContext(rawValue: pet.timeContext) ?? .day
+    let line = PetPersonality.line(
+        mood: mood,
+        situation: .widgetIdle,
+        timeContext: tc,
+        streakDays: pet.streakDays
+    )
+    return line.line
+}
+
+private func statusSubtitle(_ pet: WidgetPetSnapshot) -> String {
+    if pet.hasFocusedToday { return "今天已專注 ✓" }
+    if pet.daysSinceLastFocus >= 1 { return "已 \(pet.daysSinceLastFocus) 天沒見你" }
+    if pet.streakDays >= 2 { return "連勝 \(pet.streakDays) 天 🔥" }
+    return "點我一起專注"
+}
 
 private enum WidgetColor {
     static func mood(_ value: Int) -> Color {
@@ -266,6 +328,10 @@ private enum WidgetColor {
         case 20..<50:  return .blue
         default:       return .gray
         }
+    }
+
+    static func softBackground(_ value: Int) -> Color {
+        mood(value).opacity(0.12)
     }
 
     static func priority(_ priority: Int) -> Color {

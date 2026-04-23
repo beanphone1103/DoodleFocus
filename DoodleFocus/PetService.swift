@@ -86,6 +86,12 @@ final class PetService {
         save()
     }
 
+    /// 專注中切換 App 超過 10 秒緩衝 → 輕度心情扣點
+    func focusDistracted() {
+        pet.distractedByApp()
+        save()
+    }
+
     // MARK: - 待辦完成（一般路徑）
 
     func taskCompleted() {

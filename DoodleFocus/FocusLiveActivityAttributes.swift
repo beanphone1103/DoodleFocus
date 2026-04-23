@@ -6,7 +6,8 @@ struct FocusActivityAttributes: ActivityAttributes {
         var timeRemaining: TimeInterval
         var totalTime: TimeInterval
         var isRunning: Bool
-        var moodValue: Int  // 0~100，對應寵物心情
+        var moodValue: Int      // 0~100，對應寵物心情
+        var isDistracted: Bool  // 切換 App 超過緩衝時間
 
         var progress: Double {
             guard totalTime > 0 else { return 1.0 }

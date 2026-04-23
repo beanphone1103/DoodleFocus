@@ -12,6 +12,14 @@ final class FocusTimerService {
     private(set) var totalTime: TimeInterval = 0
     private(set) var isRunning: Bool = false
     private(set) var isPaused: Bool = false
+    /// 切換 App 超過 10 秒緩衝後為 true；session 結束時清除
+    private(set) var isDistracted: Bool = false
+    /// 每次觸發分心（grace 到期）就遞增，ContentView 用此驅動全螢幕 overlay
+    private(set) var distractionCount: Int = 0
+    /// 最近一次分心實際離開的秒數（從背景開始到回到前景）
+    private(set) var lastDistractionSeconds: Int = 0
+
+    static let gracePeriodSeconds: TimeInterval = 10
 
     /// 本次計時綁定的主任務 ID（可為空，代表單純專注）
     private(set) var attachedTodoTaskID: UUID?
@@ -27,12 +35,20 @@ final class FocusTimerService {
     /// 專注完成。帶出實際已專注秒數與本次綁定的任務/子任務 ID（可為 nil）。
     var onFocusCompleted: ((TimeInterval, UUID?, UUID?) -> Void)?
     var onFocusInterrupted: (() -> Void)?
-    var onActivityUpdate: ((TimeInterval) -> Void)?  // 供 LiveActivityManager 更新
+    var onActivityUpdate: ((TimeInterval) -> Void)?
+    /// 切換 App → 10 秒緩衝開始（觸發 Live Activity 警示）
+    var onGracePeriodStart: (() -> Void)?
+    /// 10 秒內回到 App（清除警示）
+    var onReturnedInTime: (() -> Void)?
+    /// 10 秒緩衝到期 → 輕度懲罰
+    var onDistracted: (() -> Void)?
 
     // MARK: - Private
 
     private var targetDate: Date?
     private var timerTask: Task<Void, Never>?
+    private var gracePeriodTask: Task<Void, Never>?
+    private var backgroundDate: Date?
     private var observerTokens: [Any] = []
 
     // UserDefaults keys
@@ -97,6 +113,11 @@ final class FocusTimerService {
     }
 
     func stop() {
+        cancelGracePeriod(triggerCallback: false)
+        isDistracted = false
+        distractionCount = 0
+        lastDistractionSeconds = 0
+        backgroundDate = nil
         let wasRunning = isRunning && !isPaused
         timerTask?.cancel()
         timerTask = nil
@@ -158,7 +179,9 @@ final class FocusTimerService {
             queue: .main
         ) { [weak self] _ in
             Task { @MainActor [weak self] in
-                self?.recalculateOnForeground()
+                guard let self else { return }
+                self.cancelGracePeriod(triggerCallback: true)
+                self.recalculateOnForeground()
             }
         }
 
@@ -168,11 +191,54 @@ final class FocusTimerService {
             queue: .main
         ) { [weak self] _ in
             Task { @MainActor [weak self] in
-                self?.persistState()
+                guard let self else { return }
+                self.persistState()
+                if self.isRunning && !self.isPaused {
+                    self.backgroundDate = Date()
+                    self.startGracePeriod()
+                }
             }
         }
 
         observerTokens = [foregroundToken, backgroundToken]
+    }
+
+    // MARK: - Grace Period（深度專注防護）
+
+    private func startGracePeriod() {
+        gracePeriodTask?.cancel()
+        onGracePeriodStart?()
+        gracePeriodTask = Task { [weak self] in
+            do {
+                try await Task.sleep(
+                    until: .now + .seconds(FocusTimerService.gracePeriodSeconds),
+                    clock: .continuous
+                )
+            } catch {
+                return  // 被 cancel = 使用者及時回來
+            }
+            await MainActor.run { [weak self] in
+                guard let self, self.isRunning, !self.isPaused else { return }
+                self.isDistracted = true
+                self.distractionCount += 1
+                self.gracePeriodTask = nil
+                self.onDistracted?()
+            }
+        }
+    }
+
+    private func cancelGracePeriod(triggerCallback: Bool) {
+        let wasInGrace = gracePeriodTask != nil
+        gracePeriodTask?.cancel()
+        gracePeriodTask = nil
+        if wasInGrace && triggerCallback {
+            onReturnedInTime?()
+        } else if isDistracted, let bgDate = backgroundDate {
+            // grace 已到期後才返回 → 計算實際離開秒數供 overlay 顯示
+            lastDistractionSeconds = max(Int(FocusTimerService.gracePeriodSeconds),
+                                         Int(Date().timeIntervalSince(bgDate)))
+        }
+        backgroundDate = nil
     }
 
     private func recalculateOnForeground() {
