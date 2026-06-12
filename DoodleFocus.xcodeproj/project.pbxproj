@@ -10,9 +10,24 @@
 		B54F6EE92F94FB69006F002E /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B54F6EE82F94FB69006F002E /* WidgetKit.framework */; };
 		B54F6EEB2F94FB69006F002E /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B54F6EEA2F94FB69006F002E /* SwiftUI.framework */; };
 		B54F6EFA2F94FB6A006F002E /* FocusLiveActivityExtensionExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B54F6EE62F94FB69006F002E /* FocusLiveActivityExtensionExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B5DA110000000000000000A1 /* MarkdownUI in Frameworks */ = {isa = PBXBuildFile; productRef = B5DA110000000000000000A2 /* MarkdownUI */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		B50000012F9A000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B595D3942F8F800200CAADF4 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B595D39B2F8F800200CAADF4;
+			remoteInfo = DoodleFocus;
+		};
+		B50000112F9B000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B595D3942F8F800200CAADF4 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B595D39B2F8F800200CAADF4;
+			remoteInfo = DoodleFocus;
+		};
 		B54F6EF82F94FB6A006F002E /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = B595D3942F8F800200CAADF4 /* Project object */;
@@ -37,6 +52,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		B50000002F9A000000000001 /* DoodleFocusTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DoodleFocusTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B50000172F9B000000000001 /* DoodleFocusUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DoodleFocusUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B54F6EE62F94FB69006F002E /* FocusLiveActivityExtensionExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FocusLiveActivityExtensionExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		B54F6EE82F94FB69006F002E /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		B54F6EEA2F94FB69006F002E /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
@@ -55,9 +72,9 @@
 		B54F6F312F951AE4006F002E /* Exceptions for "DoodleFocus" folder in "FocusLiveActivityExtensionExtension" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				FocusLiveActivityAttributes.swift,
-				PetPersonality.swift,
-				WidgetSharedData.swift,
+				Shared/FocusLiveActivityAttributes.swift,
+				Shared/PetPersonality.swift,
+				Shared/WidgetSharedData.swift,
 			);
 			target = B54F6EE52F94FB69006F002E /* FocusLiveActivityExtensionExtension */;
 		};
@@ -71,6 +88,16 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		B50000032F9A000000000001 /* DoodleFocusTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = DoodleFocusTests;
+			sourceTree = "<group>";
+		};
+		B50000132F9B000000000001 /* DoodleFocusUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = DoodleFocusUITests;
+			sourceTree = "<group>";
+		};
 		B54F6EEC2F94FB69006F002E /* FocusLiveActivityExtension */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
@@ -91,6 +118,20 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		B50000052F9A000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B50000152F9B000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		B54F6EE32F94FB69006F002E /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -104,6 +145,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B5DA110000000000000000A1 /* MarkdownUI in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -124,6 +166,8 @@
 			children = (
 				B54F6F6B2F960667006F002E /* FocusLiveActivityExtensionExtension.entitlements */,
 				B595D39E2F8F800200CAADF4 /* DoodleFocus */,
+				B50000032F9A000000000001 /* DoodleFocusTests */,
+				B50000132F9B000000000001 /* DoodleFocusUITests */,
 				B54F6EEC2F94FB69006F002E /* FocusLiveActivityExtension */,
 				B54F6EE72F94FB69006F002E /* Frameworks */,
 				B595D39D2F8F800200CAADF4 /* Products */,
@@ -134,6 +178,8 @@
 			isa = PBXGroup;
 			children = (
 				B595D39C2F8F800200CAADF4 /* DoodleFocus.app */,
+				B50000002F9A000000000001 /* DoodleFocusTests.xctest */,
+				B50000172F9B000000000001 /* DoodleFocusUITests.xctest */,
 				B54F6EE62F94FB69006F002E /* FocusLiveActivityExtensionExtension.appex */,
 			);
 			name = Products;
@@ -142,6 +188,52 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		B50000012F9A000000000000 /* DoodleFocusTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B500000A2F9A000000000001 /* Build configuration list for PBXNativeTarget "DoodleFocusTests" */;
+			buildPhases = (
+				B50000042F9A000000000001 /* Sources */,
+				B50000052F9A000000000001 /* Frameworks */,
+				B50000062F9A000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B50000022F9A000000000001 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				B50000032F9A000000000001 /* DoodleFocusTests */,
+			);
+			name = DoodleFocusTests;
+			packageProductDependencies = (
+			);
+			productName = DoodleFocusTests;
+			productReference = B50000002F9A000000000001 /* DoodleFocusTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		B50000102F9B000000000001 /* DoodleFocusUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B500001A2F9B000000000001 /* Build configuration list for PBXNativeTarget "DoodleFocusUITests" */;
+			buildPhases = (
+				B50000142F9B000000000001 /* Sources */,
+				B50000152F9B000000000001 /* Frameworks */,
+				B50000162F9B000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B50000122F9B000000000001 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				B50000132F9B000000000001 /* DoodleFocusUITests */,
+			);
+			name = DoodleFocusUITests;
+			packageProductDependencies = (
+			);
+			productName = DoodleFocusUITests;
+			productReference = B50000172F9B000000000001 /* DoodleFocusUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 		B54F6EE52F94FB69006F002E /* FocusLiveActivityExtensionExtension */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = B54F6EFE2F94FB6A006F002E /* Build configuration list for PBXNativeTarget "FocusLiveActivityExtensionExtension" */;
@@ -183,6 +275,7 @@
 			);
 			name = DoodleFocus;
 			packageProductDependencies = (
+				B5DA110000000000000000A2 /* MarkdownUI */,
 			);
 			productName = DoodleFocus;
 			productReference = B595D39C2F8F800200CAADF4 /* DoodleFocus.app */;
@@ -198,6 +291,14 @@
 				LastSwiftUpdateCheck = 2630;
 				LastUpgradeCheck = 2630;
 				TargetAttributes = {
+					B50000012F9A000000000000 = {
+						CreatedOnToolsVersion = 26.3;
+						TestTargetID = B595D39B2F8F800200CAADF4;
+					};
+					B50000102F9B000000000001 = {
+						CreatedOnToolsVersion = 26.3;
+						TestTargetID = B595D39B2F8F800200CAADF4;
+					};
 					B54F6EE52F94FB69006F002E = {
 						CreatedOnToolsVersion = 26.3;
 					};
@@ -215,18 +316,37 @@
 			);
 			mainGroup = B595D3932F8F800200CAADF4;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				B5DA110000000000000000A3 /* XCRemoteSwiftPackageReference "swift-markdown-ui" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = B595D39D2F8F800200CAADF4 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				B595D39B2F8F800200CAADF4 /* DoodleFocus */,
+				B50000012F9A000000000000 /* DoodleFocusTests */,
+				B50000102F9B000000000001 /* DoodleFocusUITests */,
 				B54F6EE52F94FB69006F002E /* FocusLiveActivityExtensionExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		B50000062F9A000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B50000162F9B000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		B54F6EE42F94FB69006F002E /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -244,6 +364,20 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		B50000042F9A000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B50000142F9B000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		B54F6EE22F94FB69006F002E /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -261,6 +395,16 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		B50000022F9A000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B595D39B2F8F800200CAADF4 /* DoodleFocus */;
+			targetProxy = B50000012F9A000000000001 /* PBXContainerItemProxy */;
+		};
+		B50000122F9B000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B595D39B2F8F800200CAADF4 /* DoodleFocus */;
+			targetProxy = B50000112F9B000000000001 /* PBXContainerItemProxy */;
+		};
 		B54F6EF92F94FB6A006F002E /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = B54F6EE52F94FB69006F002E /* FocusLiveActivityExtensionExtension */;
@@ -269,6 +413,108 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		B50000082F9A000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4ZB8Z84D6N;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = name.ben.DoodleFocusTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DoodleFocus.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DoodleFocus";
+			};
+			name = Debug;
+		};
+		B50000092F9A000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4ZB8Z84D6N;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = name.ben.DoodleFocusTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DoodleFocus.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DoodleFocus";
+			};
+			name = Release;
+		};
+		B50000182F9B000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4ZB8Z84D6N;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = name.ben.DoodleFocusUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = DoodleFocus;
+			};
+			name = Debug;
+		};
+		B50000192F9B000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4ZB8Z84D6N;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = name.ben.DoodleFocusUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = DoodleFocus;
+			};
+			name = Release;
+		};
 		B54F6EFC2F94FB6A006F002E /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -297,7 +543,7 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -329,7 +575,7 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
@@ -385,7 +631,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
@@ -442,7 +688,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
@@ -461,12 +707,12 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 4ZB8Z84D6N;
+				ENABLE_ON_DEMAND_RESOURCES = NO;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = DoodleFocus/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -477,12 +723,13 @@
 				PRODUCT_BUNDLE_IDENTIFIER = name.ben.DoodleFocus;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTS_ON_DEMAND_RESOURCES = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -495,12 +742,12 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 4ZB8Z84D6N;
+				ENABLE_ON_DEMAND_RESOURCES = NO;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = DoodleFocus/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -511,18 +758,37 @@
 				PRODUCT_BUNDLE_IDENTIFIER = name.ben.DoodleFocus;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTS_ON_DEMAND_RESOURCES = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		B500000A2F9A000000000001 /* Build configuration list for PBXNativeTarget "DoodleFocusTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B50000082F9A000000000001 /* Debug */,
+				B50000092F9A000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B500001A2F9B000000000001 /* Build configuration list for PBXNativeTarget "DoodleFocusUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B50000182F9B000000000001 /* Debug */,
+				B50000192F9B000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		B54F6EFE2F94FB6A006F002E /* Build configuration list for PBXNativeTarget "FocusLiveActivityExtensionExtension" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -551,6 +817,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		B5DA110000000000000000A3 /* XCRemoteSwiftPackageReference "swift-markdown-ui" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/gonzalezreal/swift-markdown-ui";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.4.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		B5DA110000000000000000A2 /* MarkdownUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B5DA110000000000000000A3 /* XCRemoteSwiftPackageReference "swift-markdown-ui" */;
+			productName = MarkdownUI;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = B595D3942F8F800200CAADF4 /* Project object */;
 }

@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "pet_bear",
+      "name": "小熊",
+      "itemDescription": "溫暖的閱讀夥伴，陪你一頁一頁慢慢來",
+      "iconName": "pawprint.circle.fill",
+      "tint": "brown",
+      "category": "pet",
+      "unlock": { "kind": "coins", "price": 0 }
+    },
+    {
+      "id": "pet_rabbit",
+      "name": "小兔",
+      "itemDescription": "輕快的動力小幫手，幫你踏出每一個第一步",
+      "iconName": "hare.fill",
+      "tint": "pink",
+      "category": "pet",
+      "unlock": { "kind": "coins", "price": 200 }
+    },
+    {
+      "id": "pet_cat",
+      "name": "貓咪",
+      "itemDescription": "安靜的深度工作夥伴，獨立又體貼",
+      "iconName": "moon.fill",
+      "tint": "gray",
+      "category": "pet",
+      "unlock": { "kind": "coins", "price": 400 }
+    },
+    {
+      "id": "pet_penguin",
+      "name": "企鵝",
+      "itemDescription": "規律的計時夥伴，每天準時陪你報到",
+      "iconName": "timer.circle.fill",
+      "tint": "blue",
+      "category": "pet",
+      "unlock": { "kind": "coins", "price": 600 }
+    },
+    {
+      "id": "pet_fox",
+      "name": "小狐",
+      "itemDescription": "聰明的解題夥伴，最懂你的思考節奏",
+      "iconName": "flame.fill",
+      "tint": "orange",
+      "category": "pet",
+      "unlock": { "kind": "coins", "price": 800 }
+    },
+    {
+      "id": "pet_raccoon",
+      "name": "浣熊",
+      "itemDescription": "療癒的重啟夥伴，讓你隨時都能重新開始",
+      "iconName": "arrow.counterclockwise.circle.fill",
+      "tint": "purple",
+      "category": "pet",
+      "unlock": { "kind": "coins", "price": 1000 }
+    },
+    {
+      "id": "pet_phoenix",
+      "name": "小鳳凰",
+      "itemDescription": "連續 7 天專注才能喚醒的傳說夥伴",
+      "iconName": "flame.circle.fill",
+      "tint": "red",
+      "category": "pet",
+      "unlock": { "kind": "milestone", "milestone": { "kind": "streakDays", "days": 7 } }
+    },
+
+    {
+      "id": "hat_crown",
+      "name": "皇冠",
+      "itemDescription": "讓夥伴氣宇不凡的金色皇冠",
+      "iconName": "crown.fill",
+      "tint": "yellow",
+      "category": "hat",
+      "unlock": { "kind": "coins", "price": 300 }
+    },
+    {
+      "id": "hat_graduation",
+      "name": "學士帽",
+      "itemDescription": "一起畢業吧!",
+      "iconName": "graduationcap.fill",
+      "tint": "indigo",
+      "category": "hat",
+      "unlock": { "kind": "coins", "price": 150 }
+    },
+    {
+      "id": "hat_party",
+      "name": "派對帽",
+      "itemDescription": "慶祝完成一個里程碑",
+      "iconName": "party.popper.fill",
+      "tint": "pink",
+      "category": "hat",
+      "unlock": { "kind": "coins", "price": 80 }
+    },
+
+    {
+      "id": "acc_glasses",
+      "name": "圓框眼鏡",
+      "itemDescription": "聰明度 +100",
+      "iconName": "eyeglasses",
+      "tint": "brown",
+      "category": "accessory",
+      "unlock": { "kind": "coins", "price": 120 }
+    },
+    {
+      "id": "acc_bowtie",
+      "name": "蝴蝶結",
+      "itemDescription": "可愛度 MAX",
+      "iconName": "heart.fill",
+      "tint": "red",
+      "category": "accessory",
+      "unlock": { "kind": "coins", "price": 100 }
+    },
+    {
+      "id": "acc_headphones",
+      "name": "耳機",
+      "itemDescription": "進入深度專注模式",
+      "iconName": "headphones",
+      "tint": "blue",
+      "category": "accessory",
+      "unlock": { "kind": "coins", "price": 200 }
+    },
+
+    {
+      "id": "food_cake",
+      "name": "起司蛋糕",
+      "itemDescription": "夥伴最愛的點心",
+      "iconName": "birthday.cake.fill",
+      "tint": "orange",
+      "category": "food",
+      "unlock": { "kind": "coins", "price": 60 }
+    },
+    {
+      "id": "food_cookie",
+      "name": "手工餅乾",
+      "itemDescription": "下午茶好夥伴",
+      "iconName": "fork.knife.circle.fill",
+      "tint": "brown",
+      "category": "food",
+      "unlock": { "kind": "coins", "price": 40 }
+    },
+    {
+      "id": "food_boba",
+      "name": "珍珠奶茶",
+      "itemDescription": "續命神器",
+      "iconName": "cup.and.saucer.fill",
+      "tint": "brown",
+      "category": "food",
+      "unlock": { "kind": "coins", "price": 80 }
+    },
+
+    {
+      "id": "deco_plant",
+      "name": "小盆栽",
+      "itemDescription": "讓桌面多點綠意",
+      "iconName": "leaf.fill",
+      "tint": "green",
+      "category": "decoration",
+      "unlock": { "kind": "coins", "price": 90 }
+    },
+    {
+      "id": "deco_lamp",
+      "name": "書桌檯燈",
+      "itemDescription": "深夜專注的必備良伴",
+      "iconName": "lamp.desk.fill",
+      "tint": "yellow",
+      "category": "decoration",
+      "unlock": { "kind": "coins", "price": 150 }
+    },
+    {
+      "id": "deco_stars",
+      "name": "夜空星星",
+      "itemDescription": "把夢想掛在牆上",
+      "iconName": "moon.stars.fill",
+      "tint": "purple",
+      "category": "decoration",
+      "unlock": { "kind": "coins", "price": 250 }
+    }
+  ]
+}
